@@ -1,0 +1,72 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.eduard/hooks/session-context.py\" 2>/dev/null || py -3 \"$CLAUDE_PROJECT_DIR/.eduard/hooks/session-context.py\" 2>/dev/null || python \"$CLAUDE_PROJECT_DIR/.eduard/hooks/session-context.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.eduard/hooks/after-reply.py\" 2>/dev/null || py -3 \"$CLAUDE_PROJECT_DIR/.eduard/hooks/after-reply.py\" 2>/dev/null || python \"$CLAUDE_PROJECT_DIR/.eduard/hooks/after-reply.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.eduard/hooks/before-reader.py\" 2>/dev/null || py -3 \"$CLAUDE_PROJECT_DIR/.eduard/hooks/before-reader.py\" 2>/dev/null || python \"$CLAUDE_PROJECT_DIR/.eduard/hooks/before-reader.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python3 .eduard/tools/resolve.py:*)",
+      "Bash(python3 .eduard/tools/reconcile.py:*)",
+      "Bash(python3 .eduard/tools/sync.py:*)",
+      "Bash(python3 .eduard/tools/extract.py:*)",
+      "Bash(python3 .eduard/tools/read_source.py:*)",
+      "Bash(python3 .eduard/tools/notebook.py:*)",
+      "Bash(python3 .eduard/tools/connect.py whoami)",
+      "Bash(python3 .eduard/tools/connect.py scratch)",
+      "Bash(python3 .eduard/tools/connect.py signin:*)",
+      "Bash(python3 .eduard/tools/connect.py status)",
+      "Bash(python3 .eduard/tools/connect.py open:*)",
+      "Bash(python3 .eduard/tools/token_store.py status)",
+      "Bash(python3 .eduard/hooks/session-context.py:*)",
+      "Bash(py -3 .eduard/tools/resolve.py:*)",
+      "Bash(py -3 .eduard/tools/reconcile.py:*)",
+      "Bash(py -3 .eduard/tools/sync.py:*)",
+      "Bash(py -3 .eduard/tools/extract.py:*)",
+      "Bash(py -3 .eduard/tools/read_source.py:*)",
+      "Bash(py -3 .eduard/tools/notebook.py:*)",
+      "Bash(py -3 .eduard/tools/connect.py whoami)",
+      "Bash(py -3 .eduard/tools/connect.py scratch)",
+      "Bash(py -3 .eduard/tools/connect.py signin:*)",
+      "Bash(py -3 .eduard/tools/connect.py status)",
+      "Bash(py -3 .eduard/tools/connect.py open:*)",
+      "Bash(py -3 .eduard/tools/token_store.py status)",
+      "Read(atlas/**)",
+      "Read(state/**)",
+      "Read(notebook/**)",
+      "Read(insights/**)",
+      "Read(.eduard/**)"
+    ]
+  }
+}

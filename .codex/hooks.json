@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .eduard/hooks/session-context.py --platform codex",
+            "commandWindows": "py -3 .eduard/hooks/session-context.py --platform codex",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .eduard/hooks/after-reply.py --platform codex",
+            "commandWindows": "py -3 .eduard/hooks/after-reply.py --platform codex",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

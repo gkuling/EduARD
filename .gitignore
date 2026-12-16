@@ -1,0 +1,23 @@
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editor and operating-system clutter
+.idea/
+.vscode/
+.DS_Store
+
+# EduARD: per-person state (connection record, course status, picture of the course)
+state/
+# EduARD: course-derived content, distributed as a zip through Canvas, never through git
+atlas/*
+# EduARD: the student's memory of their own understanding
+notebook/
+# EduARD: the instructor's analyses of their own course's data
+insights/
+# EduARD: packaged atlases waiting to be posted
+dist/
+*.zip
+# EduARD: local build and review notes; may hold course-derived or student material, never shared
+review/

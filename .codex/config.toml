@@ -1,0 +1,8 @@
+# EduARD project settings for Codex. Codex loads this file only after the person trusts the project
+# (docs/platforms.md). The shipped tools call the Canvas API, so the workspace sandbox needs the network;
+# everything else stays at Codex's defaults: writes inside this folder only, and a question before anything else.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+network_access = true

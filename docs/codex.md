@@ -1,0 +1,12 @@
+# Running under Codex
+
+Read once per session when the program is Codex (`AGENTS.md` sends you here). Claude Code needs none of this. Background: `docs/architecture.md`, "Claude Code and Codex, macOS and Windows".
+
+- **Skills** are invoked as `$name` or picked up from their descriptions. Each `.agents/skills/<name>/SKILL.md` points at the real file in `.eduard/skills/`, which you read and follow in full.
+- **Agents.** Where a skill says to dispatch an agent (for example "one `source-reader` per source, in parallel, Agent `model` set to `haiku`"), spawn the custom agent of that name (`.codex/agents/<name>.toml`), one per item, in parallel as the skill says, and pass it exactly the prompt the skill gives. Model tiers map as haiku → fast, sonnet → standard, opus → deep; the agent files already carry the matching Codex model, so the tier needs no further action. Report back the model id each agent says it ran on, where a skill checks it.
+- **Agent limits are yours to keep.** Codex cannot narrow one agent's tools or sandbox. Each agent file opens with the limits it had under Claude Code. Hold the agents you dispatch to them, and refuse a result that broke them (wrote a file it should not have, read Canvas outside `read_source.py`).
+- **Tool names.** "Read" means your file-reading tool; "Glob" and "Grep" mean listing and searching files (`rg` where available); "Write" means creating a file. For an image the model must look at (`read_tool_file`), use your image viewer. A PDF with no text layer that you cannot view is reported as not readable, never guessed at.
+- **The sign-in window.** `connect.py signin` starts a browser window, which Codex's sandbox may stop. When it answers `no_window`, ask the user to approve the command and run it again (`/course-init` step 3). `connect.py open` can start the window too: the same approval, once, else the link alone (answering guide R6).
+- **Network.** Canvas calls need network access, which `.codex/config.toml` turns on for this project. If a tool reports Canvas unreachable for every request, ask the user to approve network access for the command rather than retrying.
+- **The hook.** The same per-message hook as under Claude Code, approved once (`/hooks`). Codex caps its output lower, so a long matcher output is in `state/reconcile/match.json`: read it whole with your file-reading tool, never through a pipe, filter or redirect. Codex has no allow-list; the sandbox setting runs the tools.
+- **Scratchpad.** Codex names none, so it is the folder `python3 .eduard/tools/connect.py scratch` prints.
